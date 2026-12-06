@@ -12,10 +12,6 @@ import autopy
 import subprocess
 pyautogui.FAILSAFE = False
 
-# -----------------------------------
-# MediaPipe Setup
-# -----------------------------------
-
 mpHands = mp.solutions.hands
 
 hands = mpHands.Hands(
@@ -139,6 +135,23 @@ APPS = {
     "BL": ("Calculator", "calc.exe"),
     "BR": ("Explorer",   "explorer.exe"),
 }
+
+cv2.namedWindow("AI Gesture")
+cv2.setWindowProperty("AI Gesture", cv2.WND_PROP_TOPMOST, 1)
+
+def focus_powerpoint():
+    # Prefer the running slideshow, otherwise any PowerPoint window
+    wins = pyautogui.getWindowsWithTitle("Slide Show") or \
+           pyautogui.getWindowsWithTitle("PowerPoint")
+    if wins:
+        w = wins[0]
+        try:
+            if w.isMinimized:
+                w.restore()
+            w.activate()
+        except Exception:
+            pass          # activate() can raise an error even when it works
+        time.sleep(0.15)
 
 # -----------------------------------
 # Main Loop
@@ -497,6 +510,8 @@ while True:
                 elif (pres_armed and stable_count > 8 and
                       now - pres_zone_start > PRES_HOLD and
                       now - pres_last_action > PRES_COOLDOWN):
+                    focus_powerpoint()
+
 
                     if zone == "RIGHT":
                         pyautogui.press('right')
