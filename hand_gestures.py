@@ -136,9 +136,6 @@ APPS = {
     "BR": ("Explorer",   "explorer.exe"),
 }
 
-cv2.namedWindow("AI Gesture")
-cv2.setWindowProperty("AI Gesture", cv2.WND_PROP_TOPMOST, 1)
-
 def focus_powerpoint():
     # Prefer the running slideshow, otherwise any PowerPoint window
     wins = pyautogui.getWindowsWithTitle("Slide Show") or \
@@ -152,6 +149,13 @@ def focus_powerpoint():
         except Exception:
             pass          # activate() can raise an error even when it works
         time.sleep(0.15)
+
+WIN_W, WIN_H = 1000, 562        # window size: make smaller or bigger here
+
+cv2.namedWindow("AI Gesture", cv2.WINDOW_NORMAL)
+cv2.resizeWindow("AI Gesture", WIN_W, WIN_H)
+cv2.moveWindow("AI Gesture", int(screenW - WIN_W - 20), int(screenH - WIN_H - 80))
+cv2.setWindowProperty("AI Gesture", cv2.WND_PROP_TOPMOST, 1)
 
 # -----------------------------------
 # Main Loop
